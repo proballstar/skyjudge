@@ -1,4 +1,4 @@
-# sky-router-audit
+# skyjudge
 
 Find out how often your cheap model is silently wrong.
 
@@ -11,7 +11,7 @@ It runs on your machine with your own API key. Your examples go to the model pro
 No key needed. This replays a recorded audit of 60 questions about 35 real scanned invoices:
 
 ```sh
-npx sky-router-audit --sample
+npx skyjudge --sample
 ```
 
 ```
@@ -41,7 +41,7 @@ If a wrong answer costs you
 
 ## Audit your own
 
-`npx sky-router-audit --init` writes a starter `examples.jsonl`. Replace its lines with your own requests, one per line:
+`npx skyjudge --init` writes a starter `examples.jsonl`. Replace its lines with your own requests, one per line:
 
 ```json
 {"prompt": "Extract the total and due date as JSON: ...", "expected": {"total": 120.5, "due": "2026-03-01"}}
@@ -49,8 +49,8 @@ If a wrong answer costs you
 
 ```sh
 export OPENROUTER_API_KEY=...   # or ANTHROPIC_API_KEY, or OPENAI_API_KEY
-npx sky-router-audit examples.jsonl --dry-run   # the plan and rough cost, no calls
-npx sky-router-audit examples.jsonl --out report.md --out report.json
+npx skyjudge examples.jsonl --dry-run   # the plan and rough cost, no calls
+npx skyjudge examples.jsonl --out report.md --out report.json
 ```
 
 It shows the rough cost and asks before it spends anything.
@@ -77,7 +77,7 @@ Mixing gives you more prices to pick from, and stops a model grading its own ans
 | `expected` | The right answer. The most reliable option: errors are then counted against it, not by a model. |
 | `usage` | `{"input": 900, "output": 120}` tokens. With `--current <model>`, prices your current setup. |
 
-Give each optional field for every example or for none. `npx sky-router-audit --help` lists the options.
+Give each optional field for every example or for none. `npx skyjudge --help` lists the options.
 
 ## What the three numbers mean
 
@@ -96,7 +96,7 @@ Give each optional field for every example or for none. `npx sky-router-audit --
 - Text only. Turn PDFs and scans into text first. Tool definitions can't be sent either: describe the tool in the prompt and ask for its arguments as JSON.
 - Response time is not measured. Checking live adds a second model call to every request and a third to rejected ones, so it suits background work better than a user who is waiting.
 
-Replies are kept in `.sky-router-audit/` in the current folder, so a rerun is free. Reports leave out your prompts, but they do quote values from wrong answers and from `expected`.
+Replies are kept in `.skyjudge/` in the current folder, so a rerun is free. Reports leave out your prompts, but they do quote values from wrong answers and from `expected`.
 
 ## Working on it
 

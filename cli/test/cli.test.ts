@@ -176,7 +176,7 @@ describe("the analysis", () => {
 });
 
 describe("the built command", () => {
-  const dir = mkdtempSync(join(tmpdir(), "sky-router-audit-"));
+  const dir = mkdtempSync(join(tmpdir(), "skyjudge-"));
   const seen: { url: string; headers: Record<string, unknown>; body: any }[] = [];
   let server: Server;
   let base = "";

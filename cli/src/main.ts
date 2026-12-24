@@ -11,12 +11,12 @@ import { STARTER } from "./starter.ts";
 import { version } from "../package.json";
 import sample from "./sample.json";
 
-const HELP = `sky-router-audit: find out how often your cheap model is silently wrong
+const HELP = `skyjudge: find out how often your cheap model is silently wrong
 
-  npx sky-router-audit --sample                 a recorded real audit, no API key needed
-  npx sky-router-audit --init                   write a starter examples.jsonl to fill in
-  npx sky-router-audit examples.jsonl --dry-run the plan and rough cost, no calls made
-  npx sky-router-audit examples.jsonl           the audit
+  npx skyjudge --sample                   a recorded real audit, no API key needed
+  npx skyjudge --init                     write a starter examples.jsonl to fill in
+  npx skyjudge examples.jsonl --dry-run   the plan and rough cost, no calls made
+  npx skyjudge examples.jsonl             the audit
 
 One example per line, like this:
 
@@ -104,7 +104,7 @@ async function main() {
     const target = file ?? "examples.jsonl";
     if (existsSync(target)) throw new UserError(`${target} already exists, so nothing was written.`);
     writeFileSync(target, STARTER);
-    return console.log(`Wrote ${target} with 3 made-up examples. Replace them with 40 to 60 of your own requests, then see the plan:\n\n  npx sky-router-audit ${target} --dry-run\n`);
+    return console.log(`Wrote ${target} with 3 made-up examples. Replace them with 40 to 60 of your own requests, then see the plan:\n\n  npx skyjudge ${target} --dry-run\n`);
   }
   if (positionals.length > 1) throw new UserError("Give one file at a time.");
   if (flags.help || (!file && !flags.sample && !flags["dry-run"])) return console.log(HELP);
@@ -124,7 +124,7 @@ async function main() {
   if (!file || flags.sample) {
     if (file) throw new UserError("--sample uses its own data. Leave out the file, or leave out --sample.");
     finish(sample as unknown as Run, "Recorded sample: 60 questions about 35 real scanned invoices. No calls made.");
-    console.log("Grok's output token count is a guess; the others come from real runs, at list prices.\nTry your own: npx sky-router-audit --init writes a starter examples.jsonl.\n");
+    console.log("Grok's output token count is a guess; the others come from real runs, at list prices.\nTry your own: npx skyjudge --init writes a starter examples.jsonl.\n");
     return;
   }
 
@@ -176,12 +176,12 @@ Cost     roughly $${cost.toFixed(2)} (list prices of ${PRICES_AS_OF}; long reaso
     grader,
     current,
     concurrency,
-    call: cached(caller(process.env), ".sky-router-audit"),
+    call: cached(caller(process.env), ".skyjudge"),
     progress: (text) => tty && process.stderr.write(`\r\x1b[K${text}`),
   });
   if (tty) process.stderr.write("\r\x1b[K");
   finish(run, `${rows.length} examples from ${file}`);
-  console.log("Model replies are kept in .sky-router-audit/ so a rerun is free. Delete it when you're done.\n");
+  console.log("Model replies are kept in .skyjudge/ so a rerun is free. Delete it when you're done.\n");
 }
 
 main().catch((e) => {

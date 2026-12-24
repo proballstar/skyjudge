@@ -1,5 +1,5 @@
 node_modules/
 dist/
-.sky-router-audit/
+.skyjudge/
 *.tgz
 .DS_Store
