@@ -1,0 +1,18 @@
+{
+  "name": "sky-router-audit",
+  "version": "0.1.2",
+  "description": "Find out how often your cheap model is silently wrong. Runs locally, with your own API key.",
+  "license": "MIT",
+  "homepage": "https://sky-router-ten.vercel.app",
+  "repository": { "type": "git", "url": "git+https://github.com/proballstar/sky-router.git", "directory": "cli" },
+  "bugs": "https://github.com/proballstar/sky-router/issues",
+  "type": "module",
+  "bin": { "sky-router-audit": "dist/cli.js" },
+  "files": ["dist"],
+  "engines": { "node": ">=20.12" },
+  "scripts": {
+    "build": "tsc -p . && vite build --config vite.config.ts --logLevel warn",
+    "prepack": "npm run build"
+  },
+  "keywords": ["llm", "evals", "audit", "cost", "extraction"]
+}
